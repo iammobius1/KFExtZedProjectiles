@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-3.0-only
+class DamageRules extends GameRules;
+var Manager Host;
+function int NetDamage(int OriginalDamage,int Damage,Pawn Injured,Pawn InstigatedBy,vector HitLocation,out vector Momentum,class<DamageType> DamageType)
+{
+    if(VisualSource(InstigatedBy)!=None) { Momentum=vect(0,0,0); return 0; }
+    return Super.NetDamage(OriginalDamage,Damage,Injured,InstigatedBy,HitLocation,Momentum,DamageType);
+}
+defaultproperties
+{
+    RemoteRole=ROLE_None
+    bAlwaysRelevant=False
+}

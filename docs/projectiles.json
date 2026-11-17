@@ -1,0 +1,247 @@
+[
+  {
+    "id": 0,
+    "class": "KFMod.AA12Bullet",
+    "parent": "shotgunbullet"
+  },
+  {
+    "id": 1,
+    "class": "KFMod.BenelliBullet",
+    "parent": "shotgunbullet"
+  },
+  {
+    "id": 2,
+    "class": "KFMod.BlowerBileAltProjectile",
+    "parent": "blowerbileprojectile"
+  },
+  {
+    "id": 3,
+    "class": "KFMod.BlowerBileProjectile",
+    "parent": "shotgunbullet"
+  },
+  {
+    "id": 4,
+    "class": "KFMod.BoomStickBullet",
+    "parent": "shotgunbullet"
+  },
+  {
+    "id": 5,
+    "class": "KFChar.BossLAWProj",
+    "parent": "lawproj"
+  },
+  {
+    "id": 6,
+    "class": "KFMod.CrossbowArrow",
+    "parent": "projectile"
+  },
+  {
+    "id": 7,
+    "class": "KFMod.CrossbuzzsawBlade",
+    "parent": "roballisticprojectile"
+  },
+  {
+    "id": 8,
+    "class": "FrightScript.DeckGunProjectile",
+    "parent": "roballisticprojectile"
+  },
+  {
+    "id": 9,
+    "class": "KFMod.FlameNade",
+    "parent": "nade"
+  },
+  {
+    "id": 10,
+    "class": "KFMod.FlameSpray",
+    "parent": "flametendril"
+  },
+  {
+    "id": 11,
+    "class": "KFMod.FlameTendril",
+    "parent": "shotgunbullet"
+  },
+  {
+    "id": 12,
+    "class": "KFMod.FlareRevolverProjectile",
+    "parent": "lawproj"
+  },
+  {
+    "id": 13,
+    "class": "KFMod.HealingProjectile",
+    "parent": "roballisticprojectile"
+  },
+  {
+    "id": 14,
+    "class": "KFChar.HuskFireProjectile",
+    "parent": "lawproj"
+  },
+  {
+    "id": 15,
+    "class": "KFChar.HuskFireProjectile_HALLOWEEN",
+    "parent": "lawproj"
+  },
+  {
+    "id": 16,
+    "class": "KFMod.HuskGunProjectile",
+    "parent": "lawproj"
+  },
+  {
+    "id": 17,
+    "class": "KFMod.HuskGunProjectile_Strong",
+    "parent": "huskgunprojectile"
+  },
+  {
+    "id": 18,
+    "class": "KFMod.HuskGunProjectile_Weak",
+    "parent": "huskgunprojectile"
+  },
+  {
+    "id": 19,
+    "class": "KFMod.KFBloatVomit",
+    "parent": "bioglob"
+  },
+  {
+    "id": 20,
+    "class": "KFMod.KFShrapnel",
+    "parent": "flakchunk"
+  },
+  {
+    "id": 21,
+    "class": "KFMod.KrissMHealingProjectile",
+    "parent": "healingprojectile"
+  },
+  {
+    "id": 22,
+    "class": "KFMod.KSGBullet",
+    "parent": "shotgunbullet"
+  },
+  {
+    "id": 23,
+    "class": "KFMod.LAWProj",
+    "parent": "roballisticprojectile"
+  },
+  {
+    "id": 24,
+    "class": "KFMod.LAWProjDM",
+    "parent": "lawproj"
+  },
+  {
+    "id": 25,
+    "class": "KFMod.M203GrenadeProjectile",
+    "parent": "m79grenadeprojectile"
+  },
+  {
+    "id": 26,
+    "class": "KFMod.M32GrenadeProjectile",
+    "parent": "m79grenadeprojectile"
+  },
+  {
+    "id": 27,
+    "class": "KFMod.M79GrenadeProjectile",
+    "parent": "roballisticprojectile"
+  },
+  {
+    "id": 28,
+    "class": "KFMod.M7A3MHealinglProjectile",
+    "parent": "healingprojectile"
+  },
+  {
+    "id": 29,
+    "class": "KFMod.M99Bullet",
+    "parent": "projectile"
+  },
+  {
+    "id": 30,
+    "class": "KFMod.MedicNade",
+    "parent": "nade"
+  },
+  {
+    "id": 31,
+    "class": "KFMod.MP5MHealinglProjectile",
+    "parent": "healingprojectile"
+  },
+  {
+    "id": 32,
+    "class": "KFMod.MP7MHealinglProjectile",
+    "parent": "healingprojectile"
+  },
+  {
+    "id": 33,
+    "class": "KFMod.Nade",
+    "parent": "grenade"
+  },
+  {
+    "id": 34,
+    "class": "KFMod.NailGunProjectile",
+    "parent": "shotgunbullet"
+  },
+  {
+    "id": 35,
+    "class": "KFMod.PipeBombProjectile",
+    "parent": "projectile"
+  },
+  {
+    "id": 36,
+    "class": "KFMod.PipeBombShrapnel",
+    "parent": "kfshrapnel"
+  },
+  {
+    "id": 37,
+    "class": "KFMod.SealSquealProjectile",
+    "parent": "roballisticprojectile"
+  },
+  {
+    "id": 38,
+    "class": "KFMod.SeekerSixRocketProjectile",
+    "parent": "lawproj"
+  },
+  {
+    "id": 39,
+    "class": "KFMod.SeekerSixSeekingRocketProjectile",
+    "parent": "seekersixrocketprojectile"
+  },
+  {
+    "id": 40,
+    "class": "KFMod.ShotgunBullet",
+    "parent": "projectile"
+  },
+  {
+    "id": 41,
+    "class": "KFMod.SPGrenadeProjectile",
+    "parent": "roballisticprojectile"
+  },
+  {
+    "id": 42,
+    "class": "KFMod.SPShotgunBullet",
+    "parent": "shotgunbullet"
+  },
+  {
+    "id": 43,
+    "class": "KFMod.StunProj",
+    "parent": "grenade"
+  },
+  {
+    "id": 44,
+    "class": "KFMod.TrenchgunBullet",
+    "parent": "projectile"
+  },
+  {
+    "id": 45,
+    "class": "KFMod.ZEDGunProjectile",
+    "parent": "lawproj"
+  },
+  {
+    "id": 46,
+    "class": "KFMod.ZEDMKIIPrimaryProjectile",
+    "parent": "lawproj"
+  },
+  {
+    "id": 47,
+    "class": "KFMod.ZEDMKIISecondaryProjectile",
+    "parent": "lawproj"
+  },
+  {
+    "id": 48,
+    "class": "KFMod.ZombieShotgunBullet",
+    "parent": "shotgunbullet"
+  }
+]

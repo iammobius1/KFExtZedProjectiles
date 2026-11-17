@@ -1,0 +1,64 @@
+# Zed projectiles
+
+Give Bloat vomit, Husk fireballs, Patriarch rockets and Patriarch machine-gun attacks reusable firing behaviors. Each attack can use one behavior or a weighted pool, selected once per zed or once per attack.
+
+**Dedicated-server mutator. Stock clients need no download. No native extension required.**
+
+49 stock projectile choices, 16 reusable behavior slots, and standard WebAdmin/ModernAdmin configuration. The release includes the mod's source under `Source/`.
+
+## Install
+
+1. Stop the server. Extract the release's `System/` files into its `System/` directory.
+2. Copy `KFExtZedProjectiles.ini.example` to `KFExtZedProjectiles.ini` for the example loadout, or configure it through WebAdmin. The built-in defaults preserve stock attacks.
+3. Add `KFExtZedProjectiles.Manager` **first** in the user mutator list. Keep it in the active game and map-vote configurations too.
+4. Start the server. Open WebAdmin's configuration sections to edit **Zed projectiles** and the numbered **Projectile behavior** sections. ModernAdmin uses those same standard controls.
+
+Example startup URL:
+
+```text
+KF-WestLondon?game=KFMod.KFGameType?Mutator=KFExtZedProjectiles.Manager
+```
+
+Do **not** add this package to `ServerPackages`. The mod registers the game's own `FrightScript` package for its optional deck-gun projectile; it never registers its own classes for clients. Remove the mutator from startup and map-vote lists to uninstall.
+
+## Build a behavior
+
+| Setting | Meaning |
+| --- | --- |
+| Editable behavior slots | Expose 1–16 reusable slots. Increase, save, then reload the page. |
+| Behavior name | Your label; assignments use the stable slot number. |
+| Projectile | A stock projectile, or **Stock attack** to retain the original attack. |
+| Projectiles per attack | Total shots in the replacement volley, 1–64. Bloat's original three shots count as one attack. |
+| Seconds between shots | `0` for a simultaneous volley; otherwise 0–10 seconds. |
+| Minimum attack interval | Minimum time between replacement attacks, 0–300 seconds. Stock AI can wait longer. |
+| Spread half-angle | Random dispersion around the aim, 0–45 degrees. |
+| Available for selection | Exclude a behavior without removing its settings. |
+
+Projectile damage, flight physics, fuses and weapon-specific effects retain stock behavior. This is not an explosives balance editor. See the [projectile catalog](docs/PROJECTILES.md) for choices and exceptions.
+
+## Assign behaviors
+
+Each of the four attack slots has a **behavior pool** and **selection mode**.
+
+| Pool | Result |
+| --- | --- |
+| `1` | Always use behavior 1. |
+| `1,2,4` | Equal chance of those three behaviors. |
+| `1:3,2:1` | Behavior 1 has three times behavior 2's selection weight. |
+| Empty / no valid enabled entries | Keep the stock attack. |
+
+**Random per zed** retains that zed's selected slot while it remains available in the pool. **Random per attack** draws once for the entire volley. The two Patriarch attacks have independent assignments.
+
+Changes apply to future volleys. Shots already queued keep their captured settings; death or boss interruption cancels pending shots. Disabling the mod lets an already-running volley finish. Changing a projectile's count does not change existing volleys.
+
+The [example INI](KFExtZedProjectiles.ini.example) defines a three-flare burst, a single LAW rocket and the stock attack. It mixes them differently for each zed attack.
+
+## Compatibility
+
+- Standard, Christmas, Circus and Halloween zeds use their family assignments.
+- Put this mutator first: an earlier `AlwaysKeep` hook can bypass replacement. Incorrect user-mutator order disables replacements and logs the reason.
+- A custom Patriarch controller is retained; its machine-gun attack is not replaced. Other mods that replace these attacks or projectile classes require separate compatibility testing.
+- Stock clients control local effects and projectile simulation. Network delay and stock effect-relevance rules still apply.
+- Server-only operation does not make a mutator whitelisted. Stock progression restrictions remain on an unmodified server.
+
+[Build](DEVELOPMENT.md) · [Validation](docs/VALIDATION.md) · [GPL-3.0-only](LICENSE)

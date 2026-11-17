@@ -1,0 +1,6 @@
+*.u
+*.log
+build/
+private/
+__pycache__/
+*.pyc
