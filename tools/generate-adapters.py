@@ -57,9 +57,12 @@ def wrapper(name,state=False):
   lines+=['    if(Saved!=None && Saved.Spec.bOverrideDamage)', '    {',
           '        ContactPawn=Saved.SignedContact(Other,HitLocation);',
           '        if(ContactPawn!=None) PendingHeal=ContactPawn.healthToGive;', '    }']
- if name in ('HurtRadius','DelayedHurtRadius','HealOrHurt'):
-  lines+=['    if(Saved!=None && Saved.Spec.bOverrideDamage)', '    {',
-          '        Saved.SignedRadius(DamageRadius,HitLocation);', '        Saved.Leave();', '        return;', '    }']
+ radius = name in ('HurtRadius','DelayedHurtRadius','HealOrHurt')
+ if radius:
+  lines+=['    if(Saved!=None && Saved.Spec.PlayerKnockback!=0) Saved.BlastDepth++;',
+          '    if(Saved!=None && Saved.Spec.bOverrideDamage) Saved.SignedRadius(DamageRadius,HitLocation);',
+          f'    else Super.{name}({call});',
+          '    if(Saved!=None && Saved.Spec.PlayerKnockback!=0) Saved.FinishBlast(DamageRadius,HitLocation);']
  if name=='Explode':lines+=['    if(Saved!=None) Saved.Impact(HitLocation,HitNormal);']
  if custom_fragments:
   # This actor is server-local. Flight.Impact handles the stock presentation.
@@ -71,7 +74,7 @@ def wrapper(name,state=False):
           '        Saved.EmitFragments(Self,ShrapnelClass);']
   if current_type=='Nade':lines+=['        Destroy();']
   lines+=['    }','    else Super.Explode(HitLocation,HitNormal);']
- else:
+ elif not radius:
   lines+=[f'    {"Super(Grenade)" if name=="Destroyed" and current_type=="StunProj" else "Super"}.{name}({call});']
  if direct:
   # KFPawn.TakeDamage(0) still cancels five queued healing points.

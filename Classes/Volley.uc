@@ -62,7 +62,7 @@ function Fire()
     { Host.BlockedShots++; Sent++; return; }
     // The map cannon is already NPC-safe. Its stock launch code supplies an
     // arc instead of Speed; use a single stock actor, including its damage.
-    if(C==class'P_DeckGunProjectile' && !Spec.bOverrideDamage)
+    if(C==class'P_DeckGunProjectile' && !Spec.bOverrideDamage && Spec.PlayerKnockback==0)
     {
         Instigator=Link.Zed;
         Direct=Spawn(class'FrightScript.DeckGunProjectile',Self,,Start,R);

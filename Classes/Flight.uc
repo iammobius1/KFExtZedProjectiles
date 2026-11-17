@@ -11,6 +11,8 @@ var Flight Previous;
 var bool Bound;
 var bool ApplyingPoints;
 var array<Pawn> Affected;
+var int BlastDepth;
+var bool BlastPushSpent;
 var bool DamageQueued;
 var int QueuedDamage,QueuedIndex;
 var Pawn QueuedInstigator;
@@ -93,6 +95,36 @@ function SignedRadius(float Radius,vector Where)
     if(Radius<=0 || Spec.DamagePoints==0 || HealingProjectile(Authority)!=None) return;
     foreach Authority.VisibleCollidingActors(class'Pawn',Victim,Radius,Where)
         ApplyPoints(Victim,Where);
+}
+
+// A delayed-radius callback can call HurtRadius again on the same actor.
+function FinishBlast(float Radius,vector Where)
+{
+    local KFHumanPawn Victim;
+    local vector Offset,Horizontal,Push;
+    local float Scale;
+    BlastDepth--;
+    if(BlastDepth!=0 || Spec.PlayerKnockback!=2 || BlastPushSpent || Radius<=0) return;
+    if(HealingProjectile(Authority)!=None ||
+       (LAWProj(Authority)!=None && LAWProj(Authority).bDud) ||
+       (M79GrenadeProjectile(Authority)!=None && M79GrenadeProjectile(Authority).bDud)) return;
+    BlastPushSpent=true;
+    if(Spec.OutwardSpeed==0 && Spec.UpwardSpeed==0) return;
+    foreach CollidingActors(class'KFHumanPawn',Victim,Radius,Where)
+    {
+        if(Victim.Health<=0 || Victim.bDeleteMe || Victim.bIgnoreForces || Victim.InGodMode()) continue;
+        Offset=Victim.Location-Where;
+        Scale=1.0-FMax(0,VSize(Offset)-Victim.CollisionRadius)/Radius;
+        if(Scale<=0) continue;
+        Scale*=Victim.GetExposureTo(Where);
+        if(Scale<=0) continue;
+        Horizontal=Normal(Offset*vect(1,1,0));
+        if(Horizontal==vect(0,0,0))
+            Horizontal=Normal(vector(Authority.Rotation)*vect(1,1,0));
+        Push=Horizontal*Spec.OutwardSpeed;
+        Push.Z=Spec.UpwardSpeed;
+        Victim.AddVelocity(Push*Scale);
+    }
 }
 
 function Enter()

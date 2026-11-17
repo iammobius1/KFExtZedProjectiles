@@ -2,6 +2,14 @@
 
 The release is tested on a Linux dedicated server with two stock Linux clients. Tests use an isolated network, synthetic account services and null rendering. They do not use real Steam accounts.
 
+## Player blast knockback
+
+Twenty dedicated-server checks exercised the blast settings with two stock clients connected. At full exposure the Husk LAW added 300 units/s outward and 160 upward and took 5 HP. Farther away, the same shot added 87 and 46.4 units/s. Behind solid cover it added zero. An unarmed hit took 5 HP with zero push. Centered blasts at 0 HP and −5 HP delivered the same impulse as the damaging blast.
+
+The checks also covered stock momentum, disabled push, independently zeroed axes, repeat callbacks, and other projectile families. The measurements are changes to server-authoritative pawn velocity. WebAdmin saved separate values across map travel and a full restart.
+
+Tested package SHA-256 is `e35395c706cf58b9e5177c4d46fd72774aa84a06f366fc6e3c7c14dceb8a1203`.
+
 ## Signed projectile health
 
 All 49 projectile types changed an unarmored player's health from 50 to 43 at `7`, to 57 at `-7`, and left it at 50 at `0`. From 98 HP, a seven-point heal stopped at 100. The tests used server-side impact callbacks, including skeletal traces for precision rounds and real detonations for grenades. The LAW also passed separate unarmed contact and centered blast tests at `5`, `0` and `-5`. Hand-grenade and pipe-bomb fragments inherited their parent's setting.

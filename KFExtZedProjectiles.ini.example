@@ -25,7 +25,11 @@ Cooldown=2
 Spread=3
 
 [KFExtZedProjectiles.Behavior2Slot]
+; 0 = default, 1 = no player blast push, 2 = custom. Speeds are Unreal units/s.
 Label=LAW rocket
+PlayerKnockback=0
+OutwardSpeed=300
+UpwardSpeed=160
 bOverrideDamage=False
 DamagePoints=5
 bEnabled=True

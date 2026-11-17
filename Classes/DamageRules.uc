@@ -5,6 +5,10 @@ function int NetDamage(int OriginalDamage,int Damage,Pawn Injured,Pawn Instigate
 {
     if(VisualSource(InstigatedBy)!=None || (Host!=None && Host.Active!=None &&
        Host.Active.Spec.bOverrideDamage && !Host.Active.ApplyingPoints && Host.Active.Source==InstigatedBy)) { Momentum=vect(0,0,0); return 0; }
+    // Keep stock damage and zed momentum while replacing only a human blast impulse.
+    if(Host!=None && Host.Active!=None && Host.Active.BlastDepth>0 &&
+       KFHumanPawn(Injured)!=None && Host.Active.Source==InstigatedBy)
+        Momentum=vect(0,0,0);
     return Super.NetDamage(OriginalDamage,Damage,Injured,InstigatedBy,HitLocation,Momentum,DamageType);
 }
 defaultproperties

@@ -35,7 +35,12 @@ Do **not** add this package to `ServerPackages`. The mod registers the game's ow
 | Fragments per explosion (minimum / maximum) | Damaging fragments per zed hand grenade or pipe bomb. Both bounds are inclusive, from 0 to 128. |
 | Override stock health effect | Off by default. Enable it to give any projectile a signed HP value, including healing darts and zap rounds. |
 | Damage (+) or healing (-) in HP | Positive deals base damage, negative heals up to maximum health, zero is neutral. Range -10,000 to +10,000. For example, enter `5` for a low-damage LAW or `-25` for a healing flare. |
+| Player blast knockback | **Default** keeps the current behavior. **None** removes blast push on players. **Custom** applies the speeds below once per blast, independently of HP. |
+| Outward blast speed | Horizontal speed added at the blast center, in Unreal units/s. A stock human pawn's base ground speed is 200. |
+| Upward blast speed | Vertical speed added at the blast center. A stock jump starts at 325 units/s. Try 300 outward and 160 upward for a shove with a short hop. |
 | Available for selection | Exclude a behavior without removing its settings. |
+
+Both speeds accept 0-2000. Distance and cover reduce the impulse. A direct-only projectile or an unarmed LAW hit gets no custom blast push. High launches can cause falling damage. Saved settings apply to new volleys.
 
 Existing behaviors keep the stock **5–10** fragments. Set **0 and 0** for blast damage only, or **3 and 3** for exactly three fragments per explosion. Saved changes apply to the next volley. Stock clients still draw their usual cosmetic fragments. Player-thrown grenades use their own settings. See the [projectile catalog](docs/PROJECTILES.md) for other weapon effects.
 
