@@ -6,13 +6,13 @@ The release is tested on a Linux dedicated server with two stock Linux clients. 
 
 | Area | Checks |
 | --- | --- |
-| Projectile catalog | Every stock choice through all four attack slots and four seasonal zed families; both clients receive stock actors, never private adapters |
+| Projectile catalog | 784 cases: 49 stock choices through all four attack slots and four seasonal zed families; both clients receive stock actors, never private adapters |
 | Precision damage | Actual animated attacks, body collisions and player health changes for twelve bullet/pellet/arrow/blade choices; stock client collision flags retained |
-| Behaviors | Stable per-zed choices, weighted per-attack choices, malformed/disabled pools, live changes, volley snapshots, intervals and cancellation |
+| Behaviors | 2,164 configuration assertions per campaign: stable per-zed choices, weighted per-attack choices, malformed/disabled pools and PlayInfo; runtime checks cover live changes, volley snapshots, intervals and cancellation |
 | Boss behavior | Replaced machine-gun attacks do not call stock hitscan; healing and damage-triggered interruption remain available |
-| Other effects | Damage/healing checks for all applicable choices, the stock ZED MkII zap effect, grenade fuses/fragments, shootable pipe bombs and projectiles surviving the source zed |
+| Other effects | 49 effect checks: damage/healing for applicable choices and the stock ZED MkII zap effect; additional checks cover grenade fuses/fragments, shootable pipe bombs and projectiles surviving the source zed |
 | Configuration | Standard WebAdmin saves, multiple profiles, map travel and process restart |
-| ModernAdmin | Captured server forms in Firefox and Chromium; controls, descriptions, multi-field saves and 1440/900/390-pixel layouts |
+| ModernAdmin | Four browser tests across Firefox and Chromium: captured server forms, controls, descriptions, multi-field saves and 1440/900/390-pixel layouts |
 | Compatibility | Stock fallback, incorrect mutator order, custom boss-controller preservation, existing gameplay mods and native addons |
 | Network | Two clients with 2% packet loss and 40 ms delay in each direction |
 
@@ -22,18 +22,20 @@ The browser save-payload checks use a local preview; separate HTTP tests perform
 
 One stationary zed requests a volley every 0.5 seconds for 12 seconds. The Ubuntu Hyper-V guest has four virtual CPUs on a Ryzen 9 9950X3D host and 16 GB RAM; the server runs at its 30 Hz baseline. These are short capacity probes, not multiplayer population benchmarks. Timing instrumentation runs without detailed projectile tracing; no other game campaign runs concurrently.
 
-| Projectile | Shots per volley | Server CPU, median / 95th percentile | Client CPU, 95th percentile |
+| Projectile | Shots per volley | Server CPU, median / 95th percentile | Slower client CPU, 95th percentile |
 | --- | ---: | ---: | ---: |
-| Idle | 0 | 0.35 / 0.54 ms | 1.14 ms |
-| Flare | 1 | 0.35 / 0.71 ms | 1.37 ms |
-| Flare | 16 | 0.57 / 2.55 ms | 6.08 ms |
-| Flare | 64 | 1.15 / 8.36 ms | 20.67 ms |
-| LAW | 16 | 0.53 / 2.57 ms | 6.23 ms |
-| LAW | 64 | 1.14 / 9.69 ms | 27.30 ms |
-| Hand grenade | 16 | 1.57 / 6.22 ms | 10.43 ms |
-| Hand grenade | 64 | 14.07 / 201.75 ms | 35.79 ms |
+| Idle | 0 | 0.51 / 0.86 ms | 1.83 ms |
+| Flare | 1 | 0.54 / 1.00 ms | 2.37 ms |
+| Flare | 16 | 0.70 / 2.83 ms | 6.94 ms |
+| Flare | 64 | 2.17 / 10.90 ms | 26.60 ms |
+| LAW | 1 | 0.55 / 0.92 ms | 2.26 ms |
+| LAW | 16 | 0.66 / 2.98 ms | 7.61 ms |
+| LAW | 64 | 2.02 / 10.03 ms | 37.01 ms |
+| Hand grenade | 1 | 0.79 / 1.42 ms | 3.04 ms |
+| Hand grenade | 16 | 1.82 / 7.32 ms | 10.83 ms |
+| Hand grenade | 64 | 14.26 / 216.74 ms | 50.51 ms |
 
-The dense grenade case saturates this lab: 17 of the nominal 24 volleys occur during the sampling window, with a 95th-percentile server frame interval near 198 ms. It produces thousands of live fragments. The 16-grenade sample also records one volley blocked by the muzzle/line-of-sight check. Neither result is hidden as a successful full-rate firing run.
+The dense grenade case saturates this lab: 16 of the nominal 24 volleys occur during the sampling window, with a 95th-percentile server frame interval near 184 ms and a 99th-percentile frame workload near 1.37 seconds. It produces thousands of live fragments. The 16-grenade sample starts all 24 volleys but emits 271 of 384 requested shots; the muzzle/line-of-sight check blocks 113. Those samples are not full-rate throughput results. All flare and LAW samples emit their full requested shot counts. No sample crashes or reports a failed projectile spawn.
 
 Start with modest counts and cooldowns. These figures include null-rendered client simulation, not GPU rendering cost; visible effects can cost more. Short samples on one VM do not establish a universal capacity limit.
 
@@ -45,4 +47,4 @@ Start with modest counts and cooldowns. These figures include null-rendered clie
 - Custom attack/controller mods require separate compatibility testing. Arbitrary client-only packages are outside the stock catalog.
 - No real Steam/VAC interaction or account progression was tested. Normal stock mutator progression restrictions remain on an unmodified server.
 
-Build hashes and detailed campaign results are recorded with the release evidence. No live server deployment is part of this validation.
+Tested package SHA-256: `2300e63ec2c3642da1423ca998cedf922c2f76b60cc4175108912a4ee3e0676e`. Detailed campaign results are retained with the release evidence. No live server deployment is part of this validation.
