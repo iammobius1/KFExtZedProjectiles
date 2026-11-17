@@ -30,10 +30,18 @@ simulated function PostNetBeginPlay()
 simulated function ProcessTouch(Actor Other,vector HitLocation)
 {
     local Flight Saved;
+    local KFPawn ContactPawn;
+    local float PendingHeal;
     Saved=ZPFlight;
     if(Saved!=None && !Saved.TouchAllowed(Other)) return;
     if(Saved!=None) Saved.Enter();
+    if(Saved!=None && Saved.Spec.bOverrideDamage)
+    {
+        ContactPawn=Saved.SignedContact(Other,HitLocation);
+        if(ContactPawn!=None) PendingHeal=ContactPawn.healthToGive;
+    }
     Super.ProcessTouch(Other,HitLocation);
+    if(ContactPawn!=None && !ContactPawn.bDeleteMe) ContactPawn.healthToGive=PendingHeal;
     if(Saved!=None) Saved.Leave();
 }
 simulated function Touch(Actor Other)
@@ -99,6 +107,12 @@ simulated function HurtRadius(float DamageAmount,float DamageRadius,class<Damage
     local Flight Saved;
     Saved=ZPFlight;
     if(Saved!=None) Saved.Enter();
+    if(Saved!=None && Saved.Spec.bOverrideDamage)
+    {
+        Saved.SignedRadius(DamageRadius,HitLocation);
+        Saved.Leave();
+        return;
+    }
     Super.HurtRadius(DamageAmount,DamageRadius,DamageType,Momentum,HitLocation);
     if(Saved!=None) Saved.Leave();
 }
@@ -107,6 +121,12 @@ simulated function DelayedHurtRadius(float DamageAmount,float DamageRadius,class
     local Flight Saved;
     Saved=ZPFlight;
     if(Saved!=None) Saved.Enter();
+    if(Saved!=None && Saved.Spec.bOverrideDamage)
+    {
+        Saved.SignedRadius(DamageRadius,HitLocation);
+        Saved.Leave();
+        return;
+    }
     Super.DelayedHurtRadius(DamageAmount,DamageRadius,DamageType,Momentum,HitLocation);
     if(Saved!=None) Saved.Leave();
 }

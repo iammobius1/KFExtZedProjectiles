@@ -33,7 +33,8 @@ Do **not** add this package to `ServerPackages`. The mod registers the game's ow
 | Minimum attack interval | Minimum time between replacement attacks, 0–300 seconds. Stock AI can wait longer. |
 | Spread half-angle | Random dispersion around the aim, 0–45 degrees. |
 | Fragments per explosion (minimum / maximum) | Damaging fragments per zed hand grenade or pipe bomb. Both bounds are inclusive, from 0 to 128. |
-| Projectile damage (% of stock) | 0–1000% per behavior. 100 keeps stock damage. Scales projectile and fragment damage, including separate unarmed impact damage. For a standard LAW at 1%, the base blast is 9.5 and an unarmed hit is 2 before target modifiers. |
+| Override stock health effect | Off by default. Enable it to give any projectile a signed HP value, including healing darts and zap rounds. |
+| Damage (+) or healing (-) in HP | Positive deals base damage, negative heals up to maximum health, zero is neutral. Range -10,000 to +10,000. For example, enter `5` for a low-damage LAW or `-25` for a healing flare. |
 | Available for selection | Exclude a behavior without removing its settings. |
 
 Existing behaviors keep the stock **5–10** fragments. Set **0 and 0** for blast damage only, or **3 and 3** for exactly three fragments per explosion. Saved changes apply to the next volley. Stock clients still draw their usual cosmetic fragments. Player-thrown grenades use their own settings. See the [projectile catalog](docs/PROJECTILES.md) for other weapon effects.

@@ -2,11 +2,13 @@
 
 The release is tested on a Linux dedicated server with two stock Linux clients. Tests use an isolated network, synthetic account services and null rendering. They do not use real Steam accounts.
 
-## Projectile damage and burst timing
+## Signed projectile health
 
-The damage release passed 62 gameplay checks on a dedicated server with two stock clients. All 49 choices were spawned at 100%, 0% and 200% and their initialized server damage fields checked against stock. Separate impact and bile damage fields were checked where present. At 1%, a Husk LAW reduced an unarmored test player's health by 2 on an unarmed hit and 9 at the center of a blast. At 100%, the same hits dealt 200 and 950. Hand-grenade and pipe-bomb fragments inherited their parent's percentage. At 0% the healing dart and medic grenade still healed, and the ZED Mk II secondary still zapped.
+All 49 projectile types changed an unarmored player's health from 50 to 43 at `7`, to 57 at `-7`, and left it at 50 at `0`. From 98 HP, a seven-point heal stopped at 100. The tests used server-side impact callbacks, including skeletal traces for precision rounds and real detonations for grenades. The LAW also passed separate unarmed contact and centered blast tests at `5`, `0` and `-5`. Hand-grenade and pipe-bomb fragments inherited their parent's setting.
 
-Both clients received eight flamethrower tendrils, one LAW, one Seal Squeal harpoon and twenty flares for the four configured zed attacks. In game time the first and last tendrils were 0.515 seconds apart and the first and last flares were 0.956 seconds apart. Damage percentages saved independently across map travel and a full process restart. Four browser tests passed in Firefox and Chromium. Tested package SHA-256 is `b7985f1aeae07a6d4ddcaa8822f8ac28162228d7782b438b3cddabeade69ab2a`.
+Two stock clients received all eight Bloat flame projectiles, the Husk LAW, the Patriarch harpoon and all twenty flares. The flame and flare bursts spanned about 0.51 and 0.96 game seconds respectively. The server retained separate signed settings after map travel and a full restart. Firefox and Chromium both submitted a negative value through ModernAdmin.
+
+Tested package SHA-256 is `7d0d65fe8a7e0d1457666238cfba797a4d6eada155f3fef2dacc7ccd503c6e95`.
 
 ## Fragment settings
 

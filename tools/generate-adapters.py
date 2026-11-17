@@ -34,12 +34,15 @@ signatures={
 'Explode':('vector HitLocation,vector HitNormal','HitLocation,HitNormal'),
 'BlowUp':('vector HitLocation','HitLocation'),'Destroyed':('',''),
 'TakeDamage':('int Damage,Pawn InstigatedBy,vector HitLocation,vector Momentum,class<DamageType> DamageType,optional int HitIndex','Damage,InstigatedBy,HitLocation,Momentum,DamageType,HitIndex'),
+'HealOrHurt':('float DamageAmount,float DamageRadius,class<DamageType> DamageType,float Momentum,vector HitLocation','DamageAmount,DamageRadius,DamageType,Momentum,HitLocation'),
 'HurtRadius':('float DamageAmount,float DamageRadius,class<DamageType> DamageType,float Momentum,vector HitLocation','DamageAmount,DamageRadius,DamageType,Momentum,HitLocation'),
 'PhysicsVolumeChange':('PhysicsVolume NewVolume','NewVolume'),
 'DelayedHurtRadius':('float DamageAmount,float DamageRadius,class<DamageType> DamageType,float Momentum,vector HitLocation','DamageAmount,DamageRadius,DamageType,Momentum,HitLocation')}
 def wrapper(name,state=False):
  args,call=signatures[name]
  lines=[f'simulated function {name}({args})','{','    local Flight Saved;']
+ direct = name=='ProcessTouch' and not any(derives(current_type.lower(),base) for base in ('grenade','pipebombprojectile'))
+ if direct:lines+=['    local KFPawn ContactPawn;', '    local float PendingHeal;']
  if name=='PreBeginPlay' and not state:lines+=['    ZPFlight=class\'Flight\'.static.AttachFlight(Self);']
  lines+=['    Saved=ZPFlight;']
  if name=='TakeDamage':lines+=['    if(Saved!=None && Saved.DeferDamage(Damage,InstigatedBy,HitLocation,Momentum,DamageType,HitIndex)) return;']
@@ -50,6 +53,13 @@ def wrapper(name,state=False):
  if name in ('Touch','ProcessTouch'):lines+=['    if(Saved!=None && !Saved.TouchAllowed(Other)) return;']
  if name=='ProcessTouch' and current_type=='M99Bullet':lines+=['    if(KFPawn(Other)!=None) { Other=KFPawn(Other).AuxCollisionCylinder; HitLocation-=vector(Rotation)*64; }']
  lines+=['    if(Saved!=None) Saved.Enter();']
+ if direct:
+  lines+=['    if(Saved!=None && Saved.Spec.bOverrideDamage)', '    {',
+          '        ContactPawn=Saved.SignedContact(Other,HitLocation);',
+          '        if(ContactPawn!=None) PendingHeal=ContactPawn.healthToGive;', '    }']
+ if name in ('HurtRadius','DelayedHurtRadius','HealOrHurt'):
+  lines+=['    if(Saved!=None && Saved.Spec.bOverrideDamage)', '    {',
+          '        Saved.SignedRadius(DamageRadius,HitLocation);', '        Saved.Leave();', '        return;', '    }']
  if name=='Explode':lines+=['    if(Saved!=None) Saved.Impact(HitLocation,HitNormal);']
  if custom_fragments:
   # This actor is server-local. Flight.Impact handles the stock presentation.
@@ -63,6 +73,9 @@ def wrapper(name,state=False):
   lines+=['    }','    else Super.Explode(HitLocation,HitNormal);']
  else:
   lines+=[f'    {"Super(Grenade)" if name=="Destroyed" and current_type=="StunProj" else "Super"}.{name}({call});']
+ if direct:
+  # KFPawn.TakeDamage(0) still cancels five queued healing points.
+  lines+=['    if(ContactPawn!=None && !ContactPawn.bDeleteMe) ContactPawn.healthToGive=PendingHeal;']
  if name=='PostBeginPlay' and not state:lines+=['    if(Saved!=None && !bDeleteMe) Saved.Bind();']
  lines+=['    if(Saved!=None) Saved.Leave();','}']
  return '\n'.join(lines)

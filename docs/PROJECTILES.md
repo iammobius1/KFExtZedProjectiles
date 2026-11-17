@@ -7,19 +7,21 @@ The four attack assignments share the same catalog. Values are stable INI IDs; W
 | Family | Behavior to expect |
 | --- | --- |
 | Pellets, bullets, arrows, blades | One physical projectile per configured shot. A shotgun choice does not automatically create the weapon's full pellet pattern. Use count and spread for that. |
-| Flare, flame, bile | Stock burn/bile effects and lifetimes. Their range and appearance differ; these are not interchangeable rocket skins. |
-| Rockets | The behavior's damage percentage scales both splash and separate contact damage. The guided Seeker Six variant receives the attack target. |
+| Flare, flame, bile | Stock burn/bile effects and lifetimes. Stock health effects apply when the override is off. |
+| Rockets | The signed override covers both blast and unarmed contact. The guided Seeker Six variant receives the attack target. |
 | Grenades and harpoons | Retain stock fuses and impact behavior. The hand grenade (33) also reads the behavior's fragment range. Shot count counts primary projectiles. |
-| Healing darts and medic grenades | Retain stock healing behavior toward players. They do not become hostile damage projectiles merely because a zed fired them. |
-| ZED MkII secondary | Applies the stock zap effect to nearby zeds; its damage is zero. It is a utility projectile, not an explosive player-damage option. |
+| Healing darts and medic grenades | Heal by default. Enable the override to give hits or gas a signed health effect. |
+| ZED MkII secondary | Zaps nearby zeds in stock mode. With the override enabled, the burst uses the configured HP value. |
 | Pipe bombs | Stock arming and proximity behavior, with an NPC team identity. Each pipe bomb (35) uses the behavior's fragment range when it detonates. |
 | Deck-gun shell | Uses the stock map cannon's gravity arc and flight-time calculation. The game's `FrightScript` package is made available automatically. |
 
-The selected class supplies the starting damage, fuse, speed and effects. Each behavior has its own `DamagePercent`, from 0 to 1000, applied to the initialized server projectile and its fragments. Two behaviors can use the same projectile at different strengths. Headshots, range, armor, stock status effects and other damage rules can affect the final health loss. Healing darts still heal and the ZED Mk II secondary still zaps. The **Stock attack** choice delegates to the zed's original attack and bypasses behavior settings.
+The override applies once per living target per projectile. A direct hit followed by a blast cannot charge the same target twice. A grenade fragment counts as its own projectile and inherits the volley setting. In signed mode, visible pawns in the effect radius receive the full configured value. Armor and other damage rules can affect positive damage. Negative values heal immediately up to the target's maximum. They cannot revive a dead pawn. The shooter is excluded.
+
+Leave **Override stock health effect** off to use a projectile's original damage, healing or utility effect. The **Stock attack** entry delegates the entire attack to the zed and ignores behavior settings.
 
 ## Engine compatibility
 
-Most choices use a server-local adapter for authoritative effects and an ordinary stock actor for client presentation. The adapter supplies a valid NPC context to stock weapon functions. Neither the adapter nor this mod's package is sent to clients. The deck-gun shell runs directly as its stock class.
+Most choices use a server-local adapter for authoritative effects and an ordinary stock actor for client presentation. The adapter supplies a valid NPC context to stock weapon functions. Neither the adapter nor this mod's package is sent to clients. The deck-gun shell runs directly as its stock class in stock-health mode.
 
 Client effects still follow stock distance/relevance and network rules. Fast pellets need not produce an obvious visible trail. Stock grenade fragments are cosmetic on clients; authoritative fragments run on the server. This is not a new client prediction system.
 

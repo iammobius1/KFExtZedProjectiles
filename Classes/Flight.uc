@@ -9,6 +9,8 @@ var int Depth;
 var PlayerReplicationInfo SavedInfo;
 var Flight Previous;
 var bool Bound;
+var bool ApplyingPoints;
+var array<Pawn> Affected;
 var bool DamageQueued;
 var int QueuedDamage,QueuedIndex;
 var Pawn QueuedInstigator;
@@ -43,19 +45,56 @@ static function Flight AttachFlight(Projectile P)
     return F;
 }
 
-static function ScaleDamage(Projectile P,int Percent)
+function ApplyPoints(Pawn Victim,vector Where)
 {
-    local float Scale;
-    local string Impact;
-    if(Percent==100) return;
-    Scale=float(Percent)/100.0;
-    P.Damage*=Scale;
-    // Several unrelated stock families use a second integer for contact damage.
-    Impact=P.GetPropertyText("ImpactDamage");
-    if(Impact!="") P.SetPropertyText("ImpactDamage",string(Round(float(Impact)*Scale)));
-    if(KFBloatVomit(P)!=None)
-        KFBloatVomit(P).BaseDamage=Round(KFBloatVomit(P).BaseDamage*Scale);
+    local int I,Points;
+    if(Victim==None || Victim==Source || Victim==Host.VisualPawn ||
+       Victim==Host.OrphanSource || Victim.bDeleteMe || Victim.Health<=0) return;
+    Points=Spec.DamagePoints;
+    if(Points==0) return;
+    for(I=0;I<Affected.Length;I++) if(Affected[I]==Victim) return;
+    Affected[Affected.Length]=Victim;
+    if(Points<0)
+    {
+        if(Victim.Health<Victim.HealthMax)
+        {
+            Victim.Health=Min(Victim.HealthMax,Victim.Health-Points);
+            Victim.NetUpdateTime=Level.TimeSeconds-1;
+        }
+        return;
+    }
+    ApplyingPoints=true;
+    Victim.TakeDamage(Points,Source,Where,vect(0,0,0),class'DamageType');
+    ApplyingPoints=false;
 }
+
+function KFPawn SignedContact(Actor Other,vector Where)
+{
+    local Actor Hit;
+    local vector Body,NormalHit;
+    local array<int> Bones;
+    if(ROBulletWhipAttachment(Other)!=None)
+    {
+        // Only the precision families use this near-miss cylinder as a hit candidate.
+        if(Source==None || !(ShotgunBullet(Authority)!=None || CrossbowArrow(Authority)!=None ||
+           CrossbuzzsawBlade(Authority)!=None || M99Bullet(Authority)!=None ||
+           FlareRevolverProjectile(Authority)!=None || HuskGunProjectile(Authority)!=None)) return None;
+        Hit=Source.HitPointTrace(Body,NormalHit,Where+vector(Authority.Rotation)*200,Bones,Where,,1);
+        if(Bones.Length==0 || Hit!=Other.Base) return None;
+        Other=Hit; Where=Body;
+    }
+    ApplyPoints(Pawn(Other),Where);
+    return KFPawn(Other);
+}
+
+function SignedRadius(float Radius,vector Where)
+{
+    local Pawn Victim;
+    if(Radius<=0 || Spec.DamagePoints==0 || HealingProjectile(Authority)!=None) return;
+    foreach Authority.VisibleCollidingActors(class'Pawn',Victim,Radius,Where)
+        ApplyPoints(Victim,Where);
+}
+
 function Enter()
 {
     if(Depth++!=0) return;
@@ -102,8 +141,14 @@ function Bind()
     local int I;
     if(Bound || Authority==None) return;
     Bound=true;
-    // The stock Husk and Patriarch initialize difficulty damage in PostBeginPlay.
-    ScaleDamage(Authority,Spec.DamagePercent);
+    if(Spec.bOverrideDamage)
+    {
+        Authority.Damage=0;
+        Authority.MyDamageType=class'DamageType';
+        if(Authority.GetPropertyText("ImpactDamage")!="") Authority.SetPropertyText("ImpactDamage","0");
+        if(KFBloatVomit(Authority)!=None) KFBloatVomit(Authority).BaseDamage=0;
+        if(HealingProjectile(Authority)!=None) HealingProjectile(Authority).HealBoostAmount=0;
+    }
     I=class'Catalog'.static.Index(Authority.Class);
     if(I<0) return;
     C=class'Catalog'.static.Stock(I);

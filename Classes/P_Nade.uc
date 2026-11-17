@@ -117,6 +117,12 @@ simulated function HurtRadius(float DamageAmount,float DamageRadius,class<Damage
     local Flight Saved;
     Saved=ZPFlight;
     if(Saved!=None) Saved.Enter();
+    if(Saved!=None && Saved.Spec.bOverrideDamage)
+    {
+        Saved.SignedRadius(DamageRadius,HitLocation);
+        Saved.Leave();
+        return;
+    }
     Super.HurtRadius(DamageAmount,DamageRadius,DamageType,Momentum,HitLocation);
     if(Saved!=None) Saved.Leave();
 }
@@ -125,6 +131,12 @@ simulated function DelayedHurtRadius(float DamageAmount,float DamageRadius,class
     local Flight Saved;
     Saved=ZPFlight;
     if(Saved!=None) Saved.Enter();
+    if(Saved!=None && Saved.Spec.bOverrideDamage)
+    {
+        Saved.SignedRadius(DamageRadius,HitLocation);
+        Saved.Leave();
+        return;
+    }
     Super.DelayedHurtRadius(DamageAmount,DamageRadius,DamageType,Momentum,HitLocation);
     if(Saved!=None) Saved.Leave();
 }

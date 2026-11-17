@@ -24,7 +24,6 @@ function Fire()
     local rotator R;
     local Flight F;
     local Projectile Direct;
-    local float Hang;
     local class<Projectile> C;
     if(!CanContinue()) { Destroy(); return; }
     C=class'Catalog'.static.Adapter(Spec.Projectile);
@@ -63,20 +62,14 @@ function Fire()
     { Host.BlockedShots++; Sent++; return; }
     // The map cannon is already NPC-safe. Its stock launch code supplies an
     // arc instead of Speed; use a single stock actor, including its damage.
-    if(C==class'P_DeckGunProjectile')
+    if(C==class'P_DeckGunProjectile' && !Spec.bOverrideDamage)
     {
         Instigator=Link.Zed;
         Direct=Spawn(class'FrightScript.DeckGunProjectile',Self,,Start,R);
         if(Direct==None) Host.FailedShots++;
         else
         {
-            class'Flight'.static.ScaleDamage(Direct,Spec.DamagePercent);
-            Hang=FMax(0.1,class'FrightScript.DeckGun'.default.ProjectileHangTime*(1.1/Level.TimeDilation));
-            if(Target!=None)
-            {
-                Direct.Velocity=Direction*VSize(TargetPoint-Start)/Hang;
-                Direct.Velocity.Z-=0.5*PhysicsVolume.Gravity.Z*Hang;
-            }
+            Direct.Velocity=DeckVelocity(Direct,Start,TargetPoint,Direction);
             Host.Shots++;
         }
         Sent++; return;
@@ -87,7 +80,22 @@ function Fire()
     F.Authority=F.Spawn(C,F,,Start,R);
     Host.Pending=None;
     if(F.Authority==None) { Host.FailedShots++; F.Destroy(); }
+    else if(C==class'P_DeckGunProjectile')
+    {
+        F.Authority.Velocity=DeckVelocity(F.Authority,Start,TargetPoint,Direction);
+        if(F.Visual!=None) F.Visual.Velocity=F.Authority.Velocity;
+    }
     Sent++;
+}
+function vector DeckVelocity(Projectile P,vector Start,vector End,vector Direction)
+{
+    local float Hang;
+    local vector Speed;
+    if(Target==None) return P.Velocity;
+    Hang=FMax(0.1,class'FrightScript.DeckGun'.default.ProjectileHangTime*(1.1/Level.TimeDilation));
+    Speed=Direction*VSize(End-Start)/Hang;
+    Speed.Z-=0.5*PhysicsVolume.Gravity.Z*Hang;
+    return Speed;
 }
 function Tick(float Delta)
 {

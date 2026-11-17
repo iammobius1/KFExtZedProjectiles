@@ -2,7 +2,7 @@
 ; Pool entries are behavior slot numbers, optionally followed by :weight.
 ; In a behavior using hand grenades (33) or pipe bombs (35), set both
 ; ShrapnelMin=0 and ShrapnelMax=0 for blast only. Omitting them uses 5 to 10.
-; DamagePercent in each behavior scales stock projectile damage. The default is 100.
+; Per behavior: bOverrideDamage=True uses DamagePoints. Positive damages, negative heals, zero is neutral.
 [KFExtZedProjectiles.Manager]
 bEnabled=True
 BehaviorCount=3
@@ -26,6 +26,8 @@ Spread=3
 
 [KFExtZedProjectiles.Behavior2Slot]
 Label=LAW rocket
+bOverrideDamage=False
+DamagePoints=5
 bEnabled=True
 Projectile=23
 Count=1
