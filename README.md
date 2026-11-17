@@ -8,7 +8,7 @@ Give Bloat vomit, Husk fireballs, Patriarch rockets and Patriarch machine-gun at
 
 ## Install
 
-1. Stop the server. Extract the release's `System/` files into its `System/` directory.
+1. [Compile the package](DEVELOPMENT.md), then stop the server and copy `KFExtZedProjectiles.u` and `KFExtZedProjectiles.ucl` to its `System/` directory. For a packaged build, both files are under `System/` in the archive.
 2. Copy `KFExtZedProjectiles.ini.example` to `KFExtZedProjectiles.ini` for the example loadout, or configure it through WebAdmin. The built-in defaults preserve stock attacks.
 3. Add `KFExtZedProjectiles.Manager` **first** in the user mutator list. Keep it in the active game and map-vote configurations too.
 4. Start the server. Open WebAdmin's configuration sections to edit **Zed projectiles** and the numbered **Projectile behavior** sections. ModernAdmin uses those same standard controls.

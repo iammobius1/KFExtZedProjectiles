@@ -1,17 +1,18 @@
-# Build
+# Build KFExtZedProjectiles
 
-Requires an owned KF1 SDK with `System/UCC.exe`. The compiled UnrealScript package runs on Windows and Linux dedicated servers. The shared compiler helper currently runs on Windows.
+Use a Windows KF1 development install with the Killing Floor SDK and `System/UCC.exe`. The resulting package runs on Windows and Linux dedicated servers.
 
-Place this checkout at `mods/KFExtZedProjectiles` inside a checkout of [kf1-server-extension](https://github.com/iammobius1/kf1-server-extension):
+1. Copy this repository’s `Classes` directory to `<SDK>/KFExtZedProjectiles/Classes`, alongside the SDK’s `System` directory. Use a clean package source directory for each build.
+2. In `<SDK>/System`, copy `Default.ini` to `KFExtZedProjectilesBuild.ini`. Under `[Editor.EditorEngine]`, add `EditPackages=KFExtZedProjectiles` immediately after the last stock `EditPackages=` line. Keep the stock entries in their original order.
+3. If rebuilding, move the previous `System/KFExtZedProjectiles.u` outside the SDK first. UCC skips packages that already exist. From `<SDK>/System`, run this in PowerShell:
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/compile-script.ps1 -SdkDirectory "PATH_TO_KF1_SDK" -Package KFExtZedProjectiles -SourceDirectory mods/KFExtZedProjectiles
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/package-mods.ps1 -Package KFExtZedProjectiles
-```
+   ```powershell
+   .\UCC.exe make ini=KFExtZedProjectilesBuild.ini -nohomedir
+   ```
 
-The helper builds in a scratch directory and verifies its SDK inputs. It does not modify the installed game. The ZIP is written to `build/mods/KFExtZedProjectiles.zip` in the helper checkout.
+4. Check for a successful exit and a new `System/KFExtZedProjectiles.u`. Install that file alongside the repository’s `KFExtZedProjectiles.ucl` using the [server instructions](README.md). The example INI is optional.
 
-The helper repository is a development dependency; the native extension is not a runtime dependency. Private game fixtures are maintained separately.
+To distribute a build, put the compiled `.u`, the `.ucl` and the example INI under `System/`. Include the matching source, build instructions and [license](LICENSE) with the archive. SDK and game files stay in the development install.
 
 ## Layout
 
