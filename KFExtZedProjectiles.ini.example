@@ -1,5 +1,7 @@
 ; Copy to KFExtZedProjectiles.ini in the server's System directory.
 ; Pool entries are behavior slot numbers, optionally followed by :weight.
+; In a behavior using hand grenades (33) or pipe bombs (35), set both
+; ShrapnelMin=0 and ShrapnelMax=0 for blast only. Omitting them uses 5 to 10.
 [KFExtZedProjectiles.Manager]
 bEnabled=True
 BehaviorCount=3

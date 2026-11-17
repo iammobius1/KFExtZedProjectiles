@@ -133,6 +133,19 @@ function Bind()
     Host.Shots++;
     SetTimer(0.2,true);
 }
+function bool HasCustomFragments()
+{
+    return Spec.ShrapnelMin!=5 || Spec.ShrapnelMax!=10;
+}
+
+function EmitFragments(Projectile Parent,class<Projectile> FragmentClass)
+{
+    local int Count,I;
+    Count=Spec.ShrapnelMin+Rand(Spec.ShrapnelMax-Spec.ShrapnelMin+1);
+    for(I=0;I<Count;I++)
+        Parent.Spawn(FragmentClass,Self,,Parent.Location,RotRand(true));
+}
+
 function Impact(vector Where,vector NormalHit)
 {
     if(Visual==None || Visual.bDeleteMe) return;

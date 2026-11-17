@@ -44,11 +44,25 @@ def wrapper(name,state=False):
  lines+=['    Saved=ZPFlight;']
  if name=='TakeDamage':lines+=['    if(Saved!=None && Saved.DeferDamage(Damage,InstigatedBy,HitLocation,Momentum,DamageType,HitIndex)) return;']
  if name=='Explode' and derives(current_type.lower(),'lawproj'):lines+=['    if(bHasExploded) return;']
+ custom_fragments = name=='Explode' and current_type in ('Nade','PipeBombProjectile')
+ if custom_fragments:
+  lines+=['    if(bHasExploded && Saved!=None && Saved.HasCustomFragments()) return;']
  if name in ('Touch','ProcessTouch'):lines+=['    if(Saved!=None && !Saved.TouchAllowed(Other)) return;']
  if name=='ProcessTouch' and current_type=='M99Bullet':lines+=['    if(KFPawn(Other)!=None) { Other=KFPawn(Other).AuxCollisionCylinder; HitLocation-=vector(Rotation)*64; }']
  lines+=['    if(Saved!=None) Saved.Enter();']
  if name=='Explode':lines+=['    if(Saved!=None) Saved.Impact(HitLocation,HitNormal);']
- lines+=[f'    {"Super(Grenade)" if name=="Destroyed" and current_type=="StunProj" else "Super"}.{name}({call});']
+ if custom_fragments:
+  # This actor is server-local. Flight.Impact handles the stock presentation.
+  lines+=['    if(Saved!=None && Saved.HasCustomFragments())','    {',
+          '        bHasExploded=true;', '        BlowUp(HitLocation);']
+  if current_type=='PipeBombProjectile':
+   lines+=['        bTriggered=true;', '        SetTimer(0.1,false);']
+  lines+=['        if(ExplodeSounds.Length>0) PlaySound(ExplodeSounds[Rand(ExplodeSounds.Length)],,2.0);',
+          '        Saved.EmitFragments(Self,ShrapnelClass);']
+  if current_type=='Nade':lines+=['        Destroy();']
+  lines+=['    }','    else Super.Explode(HitLocation,HitNormal);']
+ else:
+  lines+=[f'    {"Super(Grenade)" if name=="Destroyed" and current_type=="StunProj" else "Super"}.{name}({call});']
  if name=='PostBeginPlay' and not state:lines+=['    if(Saved!=None && !bDeleteMe) Saved.Bind();']
  lines+=['    if(Saved!=None) Saved.Leave();','}']
  return '\n'.join(lines)

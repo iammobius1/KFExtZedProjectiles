@@ -32,9 +32,10 @@ Do **not** add this package to `ServerPackages`. The mod registers the game's ow
 | Seconds between shots | `0` for a simultaneous volley; otherwise 0–10 seconds. |
 | Minimum attack interval | Minimum time between replacement attacks, 0–300 seconds. Stock AI can wait longer. |
 | Spread half-angle | Random dispersion around the aim, 0–45 degrees. |
+| Fragments per explosion (minimum / maximum) | Damaging fragments per zed hand grenade or pipe bomb. Both bounds are inclusive, from 0 to 128. |
 | Available for selection | Exclude a behavior without removing its settings. |
 
-Projectile damage, flight physics, fuses and weapon-specific effects retain stock behavior. This is not an explosives balance editor. See the [projectile catalog](docs/PROJECTILES.md) for choices and exceptions.
+Existing behaviors keep the stock **5–10** fragments. Set **0 and 0** for blast damage only, or **3 and 3** for exactly three fragments per explosion. Saved changes apply to the next volley. Stock clients still draw their usual cosmetic fragments. Player-thrown grenades use their own settings. See the [projectile catalog](docs/PROJECTILES.md) for other weapon effects.
 
 ## Assign behaviors
 

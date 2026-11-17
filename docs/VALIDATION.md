@@ -2,7 +2,17 @@
 
 The release is tested on a Linux dedicated server with two stock Linux clients. Tests use an isolated network, synthetic account services and null rendering. They do not use real Steam accounts.
 
-## Coverage
+## Fragment settings
+
+Ten detonation tests covered hand grenades and pipe bombs with two stock clients. Each projectile passed at the stock range, zero, a fixed count, reversed bounds and the 128-fragment maximum. Changing a fixed count of three to zero while the projectile was in flight left that explosion at three. At zero, each spawned zero damaging fragments. The target still lost 209 health to the grenade blast and 479 to the pipe bomb blast at the test position.
+
+WebAdmin saved independent ranges across map travel and a full server restart. Four ModernAdmin checks passed in Firefox and Chromium. The clients used null rendering, so the checks establish replication and gameplay behavior. Visual appearance was not measured.
+
+With fragments set to zero, a 12-second load test requested 64 hand grenades every half second. The 30 Hz server started 22 of 24 volleys. Its 95th-percentile tick interval was 138 ms against a 33.3 ms budget. The load measurement completed, but the run failed its warning check on one stock Husk `KFMonster.TakeDamage` warning about `LastDamagedBy`. This short sample measures an extreme volley on this guest.
+
+Tested fragment-settings package SHA-256 is `7b637b4ceaf9e4cdaae9fc92db6831b046670121479a56df40b9ef70b757466d`.
+
+## Original release coverage
 
 | Area | Checks |
 | --- | --- |
@@ -18,7 +28,7 @@ The release is tested on a Linux dedicated server with two stock Linux clients. 
 
 The browser save-payload checks use a local preview; separate HTTP tests perform real saves on the game server. Native-addon compatibility is tested separately from the standalone baseline. The mod does not require those addons.
 
-## Load measurements
+## Original release load measurements
 
 One stationary zed requests a volley every 0.5 seconds for 12 seconds. The Ubuntu Hyper-V guest has four virtual CPUs on a Ryzen 9 9950X3D host and 16 GB RAM; the server runs at its 30 Hz baseline. These are short capacity probes, not multiplayer population benchmarks. Timing instrumentation runs without detailed projectile tracing; no other game campaign runs concurrently.
 
@@ -47,4 +57,4 @@ Start with modest counts and cooldowns. These figures include null-rendered clie
 - Custom attack/controller mods require separate compatibility testing. Arbitrary client-only packages are outside the stock catalog.
 - No real Steam/VAC interaction or account progression was tested. Normal stock mutator progression restrictions remain on an unmodified server.
 
-Tested package SHA-256: `2300e63ec2c3642da1423ca998cedf922c2f76b60cc4175108912a4ee3e0676e`. Detailed campaign results are retained with the release evidence. No live server deployment is part of this validation.
+The original release campaigns used package SHA-256 `2300e63ec2c3642da1423ca998cedf922c2f76b60cc4175108912a4ee3e0676e`.

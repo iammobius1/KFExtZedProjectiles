@@ -65,9 +65,19 @@ simulated function Explode(vector HitLocation,vector HitNormal)
 {
     local Flight Saved;
     Saved=ZPFlight;
+    if(bHasExploded && Saved!=None && Saved.HasCustomFragments()) return;
     if(Saved!=None) Saved.Enter();
     if(Saved!=None) Saved.Impact(HitLocation,HitNormal);
-    Super.Explode(HitLocation,HitNormal);
+    if(Saved!=None && Saved.HasCustomFragments())
+    {
+        bHasExploded=true;
+        BlowUp(HitLocation);
+        bTriggered=true;
+        SetTimer(0.1,false);
+        if(ExplodeSounds.Length>0) PlaySound(ExplodeSounds[Rand(ExplodeSounds.Length)],,2.0);
+        Saved.EmitFragments(Self,ShrapnelClass);
+    }
+    else Super.Explode(HitLocation,HitNormal);
     if(Saved!=None) Saved.Leave();
 }
 simulated function BlowUp(vector HitLocation)
