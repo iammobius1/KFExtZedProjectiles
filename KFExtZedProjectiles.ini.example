@@ -2,6 +2,7 @@
 ; Pool entries are behavior slot numbers, optionally followed by :weight.
 ; In a behavior using hand grenades (33) or pipe bombs (35), set both
 ; ShrapnelMin=0 and ShrapnelMax=0 for blast only. Omitting them uses 5 to 10.
+; DamagePercent in each behavior scales stock projectile damage. The default is 100.
 [KFExtZedProjectiles.Manager]
 bEnabled=True
 BehaviorCount=3

@@ -70,6 +70,7 @@ function Fire()
         if(Direct==None) Host.FailedShots++;
         else
         {
+            class'Flight'.static.ScaleDamage(Direct,Spec.DamagePercent);
             Hang=FMax(0.1,class'FrightScript.DeckGun'.default.ProjectileHangTime*(1.1/Level.TimeDilation));
             if(Target!=None)
             {
@@ -96,7 +97,13 @@ function Tick(float Delta)
     {
         while(Sent<Spec.Count && !bDeleteMe) Fire();
     }
-    else { Fire(); NextShot=Level.TimeSeconds+Spec.Interval; }
+    else
+    {
+        // Keep fractional tick time between shots. After a stall start a fresh interval.
+        if(Sent==0 || Level.TimeSeconds-NextShot>=Spec.Interval) NextShot=Level.TimeSeconds;
+        NextShot+=Spec.Interval;
+        Fire();
+    }
     if(Sent>=Spec.Count) Destroy();
 }
 function Destroyed()

@@ -8,14 +8,14 @@ The four attack assignments share the same catalog. Values are stable INI IDs; W
 | --- | --- |
 | Pellets, bullets, arrows, blades | One physical projectile per configured shot. A shotgun choice does not automatically create the weapon's full pellet pattern. Use count and spread for that. |
 | Flare, flame, bile | Stock burn/bile effects and lifetimes. Their range and appearance differ; these are not interchangeable rocket skins. |
-| Rockets | Stock impact damage and splash. The guided Seeker Six variant receives the attack target. |
+| Rockets | The behavior's damage percentage scales both splash and separate contact damage. The guided Seeker Six variant receives the attack target. |
 | Grenades and harpoons | Retain stock fuses and impact behavior. The hand grenade (33) also reads the behavior's fragment range. Shot count counts primary projectiles. |
 | Healing darts and medic grenades | Retain stock healing behavior toward players. They do not become hostile damage projectiles merely because a zed fired them. |
 | ZED MkII secondary | Applies the stock zap effect to nearby zeds; its damage is zero. It is a utility projectile, not an explosive player-damage option. |
 | Pipe bombs | Stock arming and proximity behavior, with an NPC team identity. Each pipe bomb (35) uses the behavior's fragment range when it detonates. |
 | Deck-gun shell | Uses the stock map cannon's gravity arc and flight-time calculation. The game's `FrightScript` package is made available automatically. |
 
-The selected weapon class supplies damage, fuse, speed and effects. A zed has no player weapon, perk or charge input, so weapon-side upgrades and charge calculations are not reproduced. Some stock weapon projectiles can also damage zeds.
+The selected class supplies the starting damage, fuse, speed and effects. Each behavior has its own `DamagePercent`, from 0 to 1000, applied to the initialized server projectile and its fragments. Two behaviors can use the same projectile at different strengths. Headshots, range, armor, stock status effects and other damage rules can affect the final health loss. Healing darts still heal and the ZED Mk II secondary still zaps. The **Stock attack** choice delegates to the zed's original attack and bypasses behavior settings.
 
 ## Engine compatibility
 

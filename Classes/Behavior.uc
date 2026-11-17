@@ -6,11 +6,13 @@ struct Settings
     var string Label;
     var int Projectile, Count;
     var int ShrapnelMin, ShrapnelMax;
+    var int DamagePercent;
     var float Interval, Cooldown, Spread;
 };
 var config string Label;
 var config int Projectile, Count;
 var config int ShrapnelMin, ShrapnelMax;
+var config int DamagePercent;
 var config float Interval, Cooldown, Spread;
 var config bool bEnabled;
 
@@ -24,6 +26,7 @@ static function Settings Snapshot(class<Behavior> B)
     S.Spread=FClamp(B.default.Spread,0,45);
     S.ShrapnelMin=Clamp(Min(B.default.ShrapnelMin,B.default.ShrapnelMax),0,128);
     S.ShrapnelMax=Clamp(Max(B.default.ShrapnelMin,B.default.ShrapnelMax),0,128);
+    S.DamagePercent=Clamp(B.default.DamagePercent,0,1000);
     return S;
 }
 
@@ -42,6 +45,7 @@ static function Describe(PlayInfo PI,class<Behavior> B,int Slot)
     PI.AddSetting(G,"Spread","Spread half-angle (degrees)",0,6,"Text","8;0:45");
     PI.AddSetting(G,"ShrapnelMin","Fragments per explosion (minimum)",0,7,"Text","3;0:128");
     PI.AddSetting(G,"ShrapnelMax","Fragments per explosion (maximum)",0,8,"Text","3;0:128");
+    PI.AddSetting(G,"DamagePercent","Projectile damage (% of stock)",0,9,"Text","4;0:1000");
     PI.PopClass();
 }
 static event string GetDescriptionText(string P)
@@ -55,6 +59,7 @@ static event string GetDescriptionText(string P)
         case "Interval": return "Zero fires a simultaneous volley; positive values space shots in seconds. Death or interruption cancels pending shots.";
         case "Cooldown": return "Minimum time from one selected attack to the next. Stock AI can wait longer; this does not force attacks through walls or override healing.";
         case "Spread": return "Random angular dispersion around the target direction. Zero aims straight. Does not modify the projectile's stock speed, bounce or guidance.";
+        case "DamagePercent": return "Damage for the next volley and its fragments. 100 is stock, 50 halves damage, 200 doubles it. Healing and zap strength keep their stock values.";
         case "ShrapnelMin":
         case "ShrapnelMax": return "Hand grenades and pipe bombs only. Each explosion rolls an inclusive count. Stock 5-10, equal values for a fixed count, both zero for blast only. New volleys use the saved values. Clients draw stock shrapnel.";
     }
@@ -70,6 +75,7 @@ defaultproperties
     Cooldown=2
     ShrapnelMin=5
     ShrapnelMax=10
+    DamagePercent=100
     RemoteRole=ROLE_None
     bAlwaysRelevant=False
 }

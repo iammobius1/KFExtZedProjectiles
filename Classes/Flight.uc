@@ -42,6 +42,20 @@ static function Flight AttachFlight(Projectile P)
     F.Authority=P; P.SetOwner(F); P.Instigator=F.Source;
     return F;
 }
+
+static function ScaleDamage(Projectile P,int Percent)
+{
+    local float Scale;
+    local string Impact;
+    if(Percent==100) return;
+    Scale=float(Percent)/100.0;
+    P.Damage*=Scale;
+    // Several unrelated stock families use a second integer for contact damage.
+    Impact=P.GetPropertyText("ImpactDamage");
+    if(Impact!="") P.SetPropertyText("ImpactDamage",string(Round(float(Impact)*Scale)));
+    if(KFBloatVomit(P)!=None)
+        KFBloatVomit(P).BaseDamage=Round(KFBloatVomit(P).BaseDamage*Scale);
+}
 function Enter()
 {
     if(Depth++!=0) return;
@@ -88,6 +102,8 @@ function Bind()
     local int I;
     if(Bound || Authority==None) return;
     Bound=true;
+    // The stock Husk and Patriarch initialize difficulty damage in PostBeginPlay.
+    ScaleDamage(Authority,Spec.DamagePercent);
     I=class'Catalog'.static.Index(Authority.Class);
     if(I<0) return;
     C=class'Catalog'.static.Stock(I);

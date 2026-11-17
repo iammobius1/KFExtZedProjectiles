@@ -2,6 +2,12 @@
 
 The release is tested on a Linux dedicated server with two stock Linux clients. Tests use an isolated network, synthetic account services and null rendering. They do not use real Steam accounts.
 
+## Projectile damage and burst timing
+
+The damage release passed 62 gameplay checks on a dedicated server with two stock clients. All 49 choices were spawned at 100%, 0% and 200% and their initialized server damage fields checked against stock. Separate impact and bile damage fields were checked where present. At 1%, a Husk LAW reduced an unarmored test player's health by 2 on an unarmed hit and 9 at the center of a blast. At 100%, the same hits dealt 200 and 950. Hand-grenade and pipe-bomb fragments inherited their parent's percentage. At 0% the healing dart and medic grenade still healed, and the ZED Mk II secondary still zapped.
+
+Both clients received eight flamethrower tendrils, one LAW, one Seal Squeal harpoon and twenty flares for the four configured zed attacks. In game time the first and last tendrils were 0.515 seconds apart and the first and last flares were 0.956 seconds apart. Damage percentages saved independently across map travel and a full process restart. Four browser tests passed in Firefox and Chromium. Tested package SHA-256 is `b7985f1aeae07a6d4ddcaa8822f8ac28162228d7782b438b3cddabeade69ab2a`.
+
 ## Fragment settings
 
 Ten detonation tests covered hand grenades and pipe bombs with two stock clients. Each projectile passed at the stock range, zero, a fixed count, reversed bounds and the 128-fragment maximum. Changing a fixed count of three to zero while the projectile was in flight left that explosion at three. At zero, each spawned zero damaging fragments. The target still lost 209 health to the grenade blast and 479 to the pipe bomb blast at the test position.
