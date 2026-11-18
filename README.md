@@ -8,7 +8,17 @@ Give a Husk a LAW rocket or let the Patriarch fire a burst of flares. Bloat vomi
 2. Open **Zed projectiles** and assign behavior numbers to an attack. A pool of `2` always uses slot 2. With `1:3,2:1`, slot 1 gets three times the selection weight of slot 2.
 3. Choose **Random per zed** to give each monster its own selection, or **Random per attack** to draw for each volley. Save. Shots already queued keep their settings.
 
-Fresh installs keep stock attacks until configured. The example INI gives you a three-flare burst, a LAW rocket and the original attack to try. [Example INI](KFExtZedProjectiles.ini.example) · [Behavior settings and projectile catalog](docs/PROJECTILES.md)
+### Try the example loadout
+
+A fresh install keeps stock attacks. Copying the example INI assigns slot **1** to a three-flare burst (0.2 seconds between shots), slot **2** to a single LAW rocket and slot **3** to the stock attack.
+
+| Attack | What players will see with the example INI |
+| --- | --- |
+| Bloat vomit | Each Bloat picks flares or stock bile once and keeps that choice. |
+| Husk fireball | Each attack draws again, with three chances for flares to one for a LAW rocket. |
+| Patriarch | His rocket attack fires one LAW rocket. His machine gun fires the three-flare burst. |
+
+To give only Husks a low-damage LAW, increase the behavior slot count to **4**, save, and reload the configuration menu. In slot 4 select the LAW rocket, set the shot count to **1**, enable **Override stock health effect**, and set **Damage (+) or healing (-) in HP** to **5**. Set the Husk pool to `4`. The Patriarch keeps using slot 2 for rockets. [Example INI](KFExtZedProjectiles.ini.example) · [Behavior settings and projectile catalog](docs/PROJECTILES.md)
 
 ## Install
 
