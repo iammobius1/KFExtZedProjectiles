@@ -2,6 +2,23 @@
 
 The four attack assignments share the same catalog. Values are stable INI IDs; WebAdmin shows names. `-1` means **Stock attack**: the behavior's count, interval and spread are ignored.
 
+## Behavior settings
+
+Use **Zed projectiles** to expose 1–16 behavior slots. Save and reload the configuration menu to see the added slots. Assign them by number so you can rename a slot without editing its pools. An empty pool, or one with no enabled slots, falls back to the stock attack.
+
+| Setting | Range and effect |
+| --- | --- |
+| Projectiles per attack | 1–64. A Bloat's three original shots count as one attack. |
+| Time between shots / minimum attack interval | 0–10 seconds between shots (0 fires the whole volley together). Cooldown is 0–300 seconds. Stock AI may wait longer. |
+| Spread half-angle | 0–45 degrees from the aim direction. |
+| Fragment count | 0–128 per bound for zed hand grenades and pipe bombs. Default 5–10. Use 0/0 for blast only or 3/3 for exactly three damaging fragments. Stock clients still draw their usual cosmetic fragments. |
+| Override stock health effect | Off by default. With the override on, positive HP deals base damage, negative HP heals and 0 is neutral. Allowed range is −10,000 to +10,000. |
+| Player blast knockback | **Default**, **None** or **Custom**. Custom adds 0–2,000 Unreal units/s outward and upward at the blast center. As a reference, stock ground speed is 200 and jump speed is 325. Try 300 outward and 160 upward. Cover and distance reduce the shove. |
+
+A direct hit without a blast, including unarmed LAW contact, gets no custom blast push. High launches can cause falling damage. Settings are captured when a volley starts. Death or boss interruption cancels pending shots, while switching the mutator off allows an in-flight volley to finish.
+
+Standard and seasonal zeds share family assignments. A Patriarch using a custom controller keeps that controller and its machine-gun behavior.
+
 ## What the choice changes
 
 | Family | Behavior to expect |
