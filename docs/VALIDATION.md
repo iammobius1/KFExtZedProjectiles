@@ -14,7 +14,7 @@ Tested package SHA-256 is `e35395c706cf58b9e5177c4d46fd72774aa84a06f366fc6e3c7c1
 
 All 49 projectile types changed an unarmored player's health from 50 to 43 at `7`, to 57 at `-7`, and left it at 50 at `0`. From 98 HP, a seven-point heal stopped at 100. The tests used server-side impact callbacks, including skeletal traces for precision rounds and real detonations for grenades. The LAW also passed separate unarmed contact and centered blast tests at `5`, `0` and `-5`. Hand-grenade and pipe-bomb fragments inherited their parent's setting.
 
-Two stock clients received all eight Bloat flame projectiles, the Husk LAW, the Patriarch harpoon and all twenty flares. The flame and flare bursts spanned about 0.51 and 0.96 game seconds respectively. The server retained separate signed settings after map travel and a full restart. Firefox and Chromium both submitted a negative value through ModernAdmin.
+Two stock clients received all eight Bloat flame projectiles, the Husk LAW, the Patriarch harpoon and all twenty flares. The flame and flare bursts spanned about 0.51 and 0.96 game seconds respectively. The server retained separate signed settings after map travel and a full restart. Both browsers accepted a negative value in the settings form.
 
 Tested package SHA-256 is `7d0d65fe8a7e0d1457666238cfba797a4d6eada155f3fef2dacc7ccd503c6e95`.
 
@@ -22,7 +22,7 @@ Tested package SHA-256 is `7d0d65fe8a7e0d1457666238cfba797a4d6eada155f3fef2dacc7
 
 Ten detonation tests covered hand grenades and pipe bombs with two stock clients. Each projectile passed at the stock range, zero, a fixed count, reversed bounds and the 128-fragment maximum. Changing a fixed count of three to zero while the projectile was in flight left that explosion at three. At zero, each spawned zero damaging fragments. The target still lost 209 health to the grenade blast and 479 to the pipe bomb blast at the test position.
 
-WebAdmin saved independent ranges across map travel and a full server restart. Four ModernAdmin checks passed in Firefox and Chromium. The clients used null rendering, so the checks establish replication and gameplay behavior. Visual appearance was not measured.
+WebAdmin saved independent ranges across map travel and a full server restart. The clients used null rendering, so the checks establish replication and gameplay behavior. Visual appearance was not measured.
 
 With fragments set to zero, a 12-second load test requested 64 hand grenades every half second. The 30 Hz server started 22 of 24 volleys. Its 95th-percentile tick interval was 138 ms against a 33.3 ms budget. The load measurement completed, but the run failed its warning check on one stock Husk `KFMonster.TakeDamage` warning about `LastDamagedBy`. This short sample measures an extreme volley on this guest.
 
@@ -39,10 +39,10 @@ Tested fragment-settings package SHA-256 is `7b637b4ceaf9e4cdaae9fc92db6831b0466
 | Other effects | 49 effect checks: damage/healing for applicable choices and the stock ZED MkII zap effect; additional checks cover grenade fuses/fragments, shootable pipe bombs and projectiles surviving the source zed |
 | Configuration | Standard WebAdmin saves, multiple profiles, map travel and process restart |
 | ModernAdmin | Four browser tests across Firefox and Chromium: captured server forms, controls, descriptions, multi-field saves and 1440/900/390-pixel layouts |
-| Compatibility | Stock fallback, incorrect mutator order, custom boss-controller preservation, existing gameplay mods and native addons |
+| Compatibility | Stock fallback, incorrect mutator order, custom boss-controller preservation, existing gameplay mods |
 | Network | Two clients with 2% packet loss and 40 ms delay in each direction |
 
-The browser save-payload checks use a local preview; separate HTTP tests perform real saves on the game server. Native-addon compatibility is tested separately from the standalone baseline. The mod does not require those addons.
+The browser save-payload checks use a local preview; separate HTTP tests perform real saves on the game server.
 
 ## Original release load measurements
 
