@@ -4,7 +4,7 @@ Give a Husk a LAW rocket or let the Patriarch fire a burst of flares. Bloat vomi
 
 ## Configure an attack
 
-1. In stock WebAdmin or ModernAdmin, open a numbered **Projectile behavior**. Choose a projectile, shots per volley and time between shots. Each behavior also has settings for spread, cooldown, damage or healing, grenade fragments and player blast knockback.
+1. In WebAdmin, open a numbered **Projectile behavior**. Choose a projectile, shots per volley and time between shots. Each behavior also has settings for spread, cooldown, damage or healing, grenade fragments and player blast knockback.
 2. Open **Zed projectiles** and assign behavior numbers to an attack. A pool of `2` always uses slot 2. With `1:3,2:1`, slot 1 gets three times the selection weight of slot 2.
 3. Choose **Random per zed** to give each monster its own selection, or **Random per attack** to draw for each volley. Save. Shots already queued keep their settings.
 
