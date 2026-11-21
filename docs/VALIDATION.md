@@ -1,6 +1,12 @@
 # Validation
 
-The release is tested on a Linux dedicated server with two stock Linux clients. Tests use an isolated network, synthetic account services and null rendering. They do not use real Steam accounts.
+The release is tested on a Linux dedicated server with two stock Linux clients. Tests use an isolated network and synthetic account services. The flare visibility test captures both game clients with rendering enabled. They do not use real Steam accounts.
+
+## Patriarch machine gun
+
+On Siren’s Belch, all four Patriarch skins fired 20 flares through each of four attack paths. The controller, the boss pawn, and the stock timers in `RunSomewhere` and `SyrRetreat` each started a burst. Both clients received all 20 projectiles every time. The server recorded zero stock machine-gun traces during replacement. In a separate rendered Circus run, both game clients displayed the burst and created 20 stock flare trails each.
+
+The tested build had SHA-256 `116acc34c40e561493110019d950adbf048c95dfa35d469d05a396fbf5da6084`.
 
 ## Player blast knockback
 

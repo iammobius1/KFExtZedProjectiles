@@ -2,24 +2,26 @@
 class BossController extends BossZombieController;
 var Manager Host;
 var Binding Link;
-var bool Replacing, FiringAnimation;
+var bool Replacing, FiringAnimation, CheckedWindup;
 function PostBeginPlay()
 {
     Super.PostBeginPlay();
     foreach DynamicActors(class'Manager',Host) break;
 }
-function bool FireWeaponAt(Actor A)
+function SetWaitForAnimTimout(float Duration, name Sequence)
 {
-    local bool Result;
+    Super.SetWaitForAnimTimout(Duration,Sequence);
+    if(Sequence=='PreFireMG') CheckedWindup=false;
+}
+function bool TakeGunAttack(Actor A)
+{
     local ZombieBoss B;
     B=ZombieBoss(Pawn);
-    Result=Super.FireWeaponAt(A);
-    // Stock AI chooses the attack. Redirect synchronously before its latent
-    // firing loop runs; all other attack priorities and states remain inherited.
-    if(B!=None && Host!=None && B.IsInState('FireChaingun'))
+    if(!CheckedWindup && AnimWaitingFor=='PreFireMG' && B!=None && Host!=None && B.IsInState('FireChaingun'))
     {
+        CheckedWindup=true;
         if(A==None) A=Enemy;
-        if(Host.StartAttack(B,3,B.GetBoneCoords('tip').Origin,B.Rotation,A,FMax(0.1,B.GetAnimDuration('PreFireMG'))))
+        if(Host.StartAttack(B,3,B.GetBoneCoords('tip').Origin,B.Rotation,A,FMax(0,WaitAnimTimeout)))
         {
             // Keep stock damage/charge/heal handling in FireChaingun, but
             // prevent its AnimEnd event from enabling the hitscan loop.
@@ -29,9 +31,30 @@ function bool FireWeaponAt(Actor A)
             FiringAnimation=false;
             B.bShotAnim=true; B.bMinigunning=true; B.TraceHitPos=vect(0,0,0);
             GotoState('ProjectileBurst');
+            return true;
         }
     }
+    return false;
+}
+function bool FireWeaponAt(Actor A)
+{
+    local bool Result;
+    Result=Super.FireWeaponAt(A);
+    TakeGunAttack(A);
     return Result;
+}
+// The stock AI also calls Pawn.RangedAttack directly. Both entry paths wait
+// for PreFireMG before enabling hitscan. A stock selection gets one roll.
+state WaitForAnim
+{
+    function Tick(float Delta)
+    {
+        if(!TakeGunAttack(Target)) Super.Tick(Delta);
+    }
+    event AnimEnd(int Channel)
+    {
+        if(!TakeGunAttack(Target)) Super.AnimEnd(Channel);
+    }
 }
 state ProjectileBurst
 {
